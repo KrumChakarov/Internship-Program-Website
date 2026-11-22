@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="bg" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  <title>Крум Чакъров — интерактивно портфолио</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio.theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+
+        var ACCENTS = ['purple', 'green', 'yellow'];
+        var savedAccent = localStorage.getItem('portfolio.accent');
+        document.documentElement.dataset.accent =
+          ACCENTS.indexOf(savedAccent) !== -1 ? savedAccent : 'purple';
+      } catch (e) {  }
+    })();
+  </script>
+
+
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="brand">Крум Чакъров · портфолио</span>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="accent-toggle" aria-label="Основен цвят: лилаво. Натисни, за да преминеш към зелено." title="Основен цвят: лилаво. Натисни, за да преминеш към зелено.">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9c0 1.7-1.3 3-3 3h-1.6a1.9 1.9 0 0 0-1.4 3.2c.3.3.5.7.5 1.2 0 .9-.7 1.6-1.6 1.6Z"/><circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Премини към тъмна тема" title="Премини към тъмна тема">
+          <svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card" aria-labelledby="about-title">
+      <p class="kicker">Лично представяне</p>
+      <h1 id="about-title">Здравейте! Аз съм Крум 👋</h1>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Казвам се Крум Чакъров и от 3 години изучавам езика за програмиране C# в училище,
+            преди време за кратко съм се занимавал със изработката на сайтове с HTML, CSS и JavaScript.
+            Интересувам се от създаването на каквито и да е било интересни проекти, които в същото време могат
+            да бъдат полезни. Занимавал съм се частично с 3D дизайн в Blender, защото го открих за полезно при
+            3D принтирането.
+          </p>
+          <p>
+            Извън интересите свързани с програмиране и компютри, обичам да свиря на китара с групата ми в училище🎸
+          </p>
+          <p>
+            Искам да уча в стажа, защото смятам че се развивам най-бързо, когато решавам реални задачи
+            и получавам обратна връзка от хора с опит. Стажът изглежда като интересна възможност да обогатя
+            уменията си, да се срещна с проблеми от реалния живот и може би да ми предостави възможност за
+            професионална реализация.
+          </p>
+        </div>
+
+        <aside class="skills">
+          <h2>Какво вече мога</h2>
+          <ul class="tag-list">
+            <li>Програмиране със C#</li>
+            <li>AI prompt engineering</li>
+            <li>Базова представа на HTML, CSS, JavaScript за изграждането на един сайт</li>
+            <li>Организация и работа в екип</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+    <section aria-labelledby="learn-title">
+      <p class="kicker">Следващите стъпки</p>
+      <h2 id="learn-title">Три неща, които искам да науча</h2>
+      <div class="learn-grid">
+        <article class="learn-card">
+          <span class="learn-num" aria-hidden="true">1</span>
+          <h3>Да се науча да използвам изкуствения интелект по най-ефективния начин</h3>
+          <p class="first-step"><strong>Първа стъпка:</strong> Да премина курс за Prompt engeneering(Вече изпълнено)
+          и след това преминаване към практическото използване на различни модели ИИ</p>
+        </article>
+
+        <article class="learn-card">
+          <span class="learn-num" aria-hidden="true">2</span>
+          <h3>Да науча neural networks и python, за да мога да създавам собствени модели AI</h3>
+          <p class="first-step"><strong>Първа стъпка:</strong> Да проуча как работят AI моделите в основи(Вече изпълнено).
+          Да науча Python, за да мога да кодирам neural networks.</p>
+        </article>
+
+        <article class="learn-card">
+          <span class="learn-num" aria-hidden="true">3</span>
+          <h3>Да работя в реална среда и да създавам и направлявам проекти, които имат истинско предназначение</h3>
+          <p class="first-step"><strong>Първа стъпка:</strong> Да придобия уменията, с които да съм способен да реализирам проектите
+          и постоянно да уча, по пътя към решение на задачата, нещата, които не знам.</p>
+        </article>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="plan-title">
+      <p class="kicker">Интерактивен учебен план</p>
+
+      <div class="plan-head">
+        <h2 id="plan-title">Моят учебен план</h2>
+        <div class="plan-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="export-btn"
+                  title="Свали плана като JSON файл">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Експорт
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="import-btn"
+                  title="Внеси план от JSON файл">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+            Импорт
+          </button>
+          <input type="file" id="import-file" class="visually-hidden"
+                 accept="application/json,.json">
+        </div>
+      </div>
+
+      <p class="section-note">
+        Добавяй цели, отбелязвай ги като завършени, филтрирай и следи напредъка си.
+        Планът се пази в браузъра — можеш да го свалиш като JSON файл и да го внесеш отново.
+      </p>
+
+      <form id="goal-form" class="goal-form" novalidate>
+        <label class="visually-hidden" for="goal-input">Нова учебна цел</label>
+        <input id="goal-input" type="text" maxlength="160" autocomplete="off"
+               placeholder="Въведи цел">
+        <button type="submit" class="btn btn-primary">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Добави
+        </button>
+      </form>
+
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      <div class="progress-card">
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-value" id="stat-total">0</span>
+            <span class="stat-label">Общо цели</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-done">0</span>
+            <span class="stat-label">Завършени</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value stat-accent" id="stat-percent">0%</span>
+            <span class="stat-label">Напредък</span>
+          </div>
+        </div>
+        <div class="progress-track" id="progress-bar" role="progressbar"
+             aria-label="Напредък по учебни цели" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Филтър на целите">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Всички <span class="count">0</span></button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Активни <span class="count">0</span></button>
+        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Завършени <span class="count">0</span></button>
+      </div>
+      <ul id="goal-list" class="goal-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Сайтът е изготвен от Крум Чакъров с помощни източници.
+    </div>
+  </footer>
+  <dialog id="confirm-dialog" class="confirm-dialog"
+          aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <h2 id="confirm-title">Изтриване на цел</h2>
+    <p id="confirm-desc">Сигурен ли си, че искаш да изтриеш тази цел?</p>
+    <p id="confirm-text" class="confirm-text"></p>
+    <div class="confirm-actions">
+      <button type="button" id="confirm-cancel" class="btn btn-ghost" autofocus>Отказ</button>
+      <button type="button" id="confirm-ok" class="btn btn-danger">Изтрий</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-text" id="toast-text"></span>
+    <button type="button" class="toast-action" id="toast-action" hidden>Отмени</button>
+  </div>
+
+</body>
+</html>
