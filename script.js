@@ -102,7 +102,7 @@
 
   function loadGoals() {
     let saved = null;
-    try { saved = localStorage.getItem(STORAGE_KEYS.goals); } catch (e) { /* игнорираме */ }
+    try { saved = localStorage.getItem(STORAGE_KEYS.goals); } catch (e) {  }
 
     if (saved === null) {
       goals = INITIAL_GOALS.map(function (text) { return createGoal(text); });
@@ -136,11 +136,12 @@
     if (!text) {
       return 'Целта не може да е празна. Напиши какво искаш да научиш.';
     }
-
+    
     const duplicate = goals.find(function (g) { return normalize(g.text) === normalize(text); });
     if (duplicate) {
       return '„' + duplicate.text + '“ вече е в списъка — дублиращи се цели не се допускат.';
     }
+    
 
     goals.push(createGoal(text));
     saveGoals();
@@ -158,7 +159,6 @@
 
   function openConfirmDialog(goal, viaKeyboard) {
     if (els.dialog.open) return;
-
     pendingDeleteId = goal.id;
     pendingDeleteViaKeyboard = viaKeyboard;
     els.dialogText.textContent = '„' + goal.text + '“'; 
@@ -204,6 +204,7 @@
 
 
   function showToast(message, actionLabel, onAction) {
+
     clearTimeout(toastTimer);
 
     els.toastText.textContent = message;
@@ -360,7 +361,6 @@
   function clearMessage() {
     els.message.textContent = '';
   }
-
 
   function exportPlan() {
     const payload = {
