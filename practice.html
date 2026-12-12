@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Krum Chakarov — a spaced-repetition practice deck for C#, web and AI study cards.">
+  <meta name="theme-color" content="#f3f0e9">
+  <title>Practice Deck — Krum Chakarov</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='32' font-weight='700' fill='%23f3f0e9' text-anchor='middle'%3EKC%3C/text%3E%3C/svg%3E">
+
+  <script src="js/theme-boot.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/practice.js" defer></script>
+</head>
+<body id="top" class="page page--practice" data-page="practice">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Krum Chakarov — home">
+        <span class="brand-mark" aria-hidden="true">KC</span>
+        <span class="brand-name">Krum Chakarov</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html#about">About</a>
+        <a href="index.html#focus">Focus</a>
+        <a href="index.html#plan">Plan</a>
+        <a href="index.html#explore">Explore</a>
+        <a href="practice.html" data-nav-page="practice">Practice</a>
+        <a href="prompts.html" data-nav-page="prompts">Prompts</a>
+        <a href="roadmap.html" data-nav-page="roadmap">Roadmap</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="accent-toggle"
+                aria-label="Accent color: purple. Switch to green." title="Accent color: purple. Switch to green.">
+          <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle"
+                aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <p class="eyebrow eyebrow--light"><span>01</span> Practice</p>
+        <h1 class="page-title">Practice deck<span class="title-dot">.</span></h1>
+        <p class="page-lede">
+          Active recall beats rereading. Review a card, say the answer out loud, then grade
+          how well you knew it. The deck schedules the next visit for you.
+        </p>
+
+        <div class="page-stats">
+          <div>
+            <span id="hero-due">0</span>
+            <span>Due today</span>
+          </div>
+          <div>
+            <span id="hero-total">0</span>
+            <span>Cards</span>
+          </div>
+          <div>
+            <span id="hero-streak">0</span>
+            <span>Day streak</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+
+        <div class="lab-bar reveal">
+          <div class="filters" id="deck-filters" role="group" aria-label="Filter by deck">
+            <button type="button" class="filter-btn is-active" data-deck="all" aria-pressed="true">All <span class="count">0</span></button>
+            <button type="button" class="filter-btn" data-deck="csharp" aria-pressed="false">C# <span class="count">0</span></button>
+            <button type="button" class="filter-btn" data-deck="web" aria-pressed="false">Web <span class="count">0</span></button>
+            <button type="button" class="filter-btn" data-deck="ai" aria-pressed="false">AI <span class="count">0</span></button>
+          </div>
+
+          <div class="lab-actions">
+            <button type="button" class="btn btn-primary" id="review-start">
+              <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+              Start review
+              <span class="btn-badge" id="review-due">0</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="card-add">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+              Add card
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="export-btn" title="Download the deck as JSON">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              Export
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="import-btn" title="Import a deck from JSON">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+              Import
+            </button>
+            <input type="file" id="import-file" class="visually-hidden" accept="application/json,.json" tabindex="-1" aria-label="Choose a practice deck file">
+          </div>
+        </div>
+
+        <section class="review-panel" id="review-panel" aria-label="Review session" hidden>
+          <div class="review-top">
+            <span class="review-progress" id="review-progress" role="status">Card 1 of 1</span>
+            <button type="button" class="icon-btn review-close" id="review-exit" aria-label="Exit review">
+              <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+            </button>
+          </div>
+
+          <div class="review-card" id="review-card">
+            <span class="deck-badge" id="review-deck">C#</span>
+            <h2 class="review-front" id="review-front" aria-live="polite"></h2>
+
+            <div class="review-answer" id="review-answer" aria-live="polite" hidden>
+              <p class="review-back" id="review-back"></p>
+              <p class="review-explanation" id="review-explanation"></p>
+            </div>
+
+            <button type="button" class="btn btn-primary review-reveal" id="review-reveal">
+              Show answer <kbd>Space</kbd>
+            </button>
+
+            <div class="grade-bar" id="grade-bar" hidden>
+              <button type="button" class="grade-btn grade-again" data-grade="again">
+                <span class="grade-key">1</span>
+                <span class="grade-label">Again</span>
+                <small data-interval="again">today</small>
+              </button>
+              <button type="button" class="grade-btn grade-hard" data-grade="hard">
+                <span class="grade-key">2</span>
+                <span class="grade-label">Hard</span>
+                <small data-interval="hard">1 day</small>
+              </button>
+              <button type="button" class="grade-btn grade-good" data-grade="good">
+                <span class="grade-key">3</span>
+                <span class="grade-label">Good</span>
+                <small data-interval="good">3 days</small>
+              </button>
+              <button type="button" class="grade-btn grade-easy" data-grade="easy">
+                <span class="grade-key">4</span>
+                <span class="grade-label">Easy</span>
+                <small data-interval="easy">7 days</small>
+              </button>
+            </div>
+          </div>
+
+          <p class="review-hint" id="review-hint">Space to reveal · 1–4 to grade · Esc to exit</p>
+
+          <div class="review-complete" id="review-complete" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+            <h3>Session complete</h3>
+            <p id="review-summary"></p>
+            <button type="button" class="btn btn-primary" id="review-done">Finish</button>
+          </div>
+        </section>
+
+        <div class="practice-layout">
+          <div class="practice-main">
+            <div class="list-head">
+              <h2>Card library <span class="list-count" id="library-count">0</span></h2>
+              <label class="search-field">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input id="card-search" type="search" placeholder="Search cards" aria-label="Search cards">
+              </label>
+            </div>
+
+            <ul id="card-list" class="card-list"></ul>
+            <p id="card-empty" class="empty-panel" hidden></p>
+          </div>
+
+          <aside class="practice-side">
+            <section class="side-panel">
+              <h3>Momentum</h3>
+              <div class="mini-stats">
+                <div>
+                  <span id="stat-week">0</span>
+                  <span>Reviews this week</span>
+                </div>
+                <div>
+                  <span id="stat-accuracy">—</span>
+                  <span>Recall rate</span>
+                </div>
+              </div>
+              <div class="week-dots" id="week-dots" aria-hidden="true"></div>
+            </section>
+
+            <section class="side-panel side-panel--note">
+              <h3>How scheduling works</h3>
+              <p>
+                “Again” brings the card back today, “Hard” schedules it for tomorrow,
+                and “Good” / “Easy” push it further out. Cards you find hard return sooner —
+                that is the whole trick.
+              </p>
+            </section>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Learn it, then prove it.</p>
+        <p class="footer-note">
+          Spaced repetition deck · data stays in your browser · no account needed.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Krum Chakarov</span>
+        <a href="index.html">Home</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="card-dialog" class="sheet-dialog" aria-labelledby="card-dialog-title">
+    <form id="card-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="card-dialog-title">Add card</h2>
+        <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <label class="select-label" for="card-deck">Deck</label>
+      <select id="card-deck" class="select">
+        <option value="csharp">C#</option>
+        <option value="web">Web</option>
+        <option value="ai">AI</option>
+      </select>
+
+      <label for="card-front">Front — the question</label>
+      <textarea id="card-front" rows="2" maxlength="160" required
+                placeholder="e.g. What does the async keyword do?"></textarea>
+
+      <label for="card-back">Back — the answer</label>
+      <textarea id="card-back" rows="3" maxlength="240" required
+                placeholder="e.g. It lets a method pause while waiting for an I/O operation…"></textarea>
+
+      <label for="card-explanation">Explanation <span class="label-hint">optional</span></label>
+      <textarea id="card-explanation" rows="2" maxlength="300"
+                placeholder="A shorter example or a note to yourself."></textarea>
+
+      <p class="field-error" id="card-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save card</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-text" id="toast-text"></span>
+    <button type="button" class="toast-action" id="toast-action" hidden>Undo</button>
+  </div>
+
+</body>
+</html>

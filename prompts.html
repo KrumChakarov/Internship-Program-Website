@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Krum Chakarov — a personal library of AI prompts with variables, previews and notes.">
+  <meta name="theme-color" content="#f3f0e9">
+  <title>Prompt Studio — Krum Chakarov</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='32' font-weight='700' fill='%23f3f0e9' text-anchor='middle'%3EKC%3C/text%3E%3C/svg%3E">
+
+  <script src="js/theme-boot.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/prompts.js" defer></script>
+</head>
+<body id="top" class="page page--prompts" data-page="prompts">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Krum Chakarov — home">
+        <span class="brand-mark" aria-hidden="true">KC</span>
+        <span class="brand-name">Krum Chakarov</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html#about">About</a>
+        <a href="index.html#focus">Focus</a>
+        <a href="index.html#plan">Plan</a>
+        <a href="index.html#explore">Explore</a>
+        <a href="practice.html" data-nav-page="practice">Practice</a>
+        <a href="prompts.html" data-nav-page="prompts">Prompts</a>
+        <a href="roadmap.html" data-nav-page="roadmap">Roadmap</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="accent-toggle"
+                aria-label="Accent color: purple. Switch to green." title="Accent color: purple. Switch to green.">
+          <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle"
+                aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <p class="eyebrow eyebrow--light"><span>02</span> Prompts</p>
+        <h1 class="page-title">Prompt studio<span class="title-dot">.</span></h1>
+        <p class="page-lede">
+          A working library of the prompts I actually use: explain, debug, plan, create.
+          Fill the variables, preview the final text, copy it and go.
+        </p>
+
+        <div class="page-stats">
+          <div>
+            <span id="hero-prompts">0</span>
+            <span>Prompts</span>
+          </div>
+          <div>
+            <span id="hero-categories">0</span>
+            <span>Categories</span>
+          </div>
+          <div>
+            <span id="hero-favorites">0</span>
+            <span>Favourites</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+
+        <div class="prompt-toolbar reveal">
+          <label class="search-field">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="prompt-search" type="search" placeholder="Search prompts" aria-label="Search prompts">
+          </label>
+
+          <div class="lab-actions">
+            <button type="button" class="btn btn-ghost" id="favorite-filter" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              Favourites
+            </button>
+            <button type="button" class="btn btn-primary" id="prompt-add">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+              New prompt
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="export-btn" title="Download prompts as JSON">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              Export
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="import-btn" title="Import prompts from JSON">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+              Import
+            </button>
+            <input type="file" id="import-file" class="visually-hidden" accept="application/json,.json" tabindex="-1" aria-label="Choose a prompts file">
+          </div>
+        </div>
+
+        <div class="category-bar" id="category-filters" role="group" aria-label="Filter prompts by category">
+          <button type="button" class="category-pill is-active" data-category="all" aria-pressed="true">All <span id="cat-all">0</span></button>
+          <button type="button" class="category-pill" data-category="explain" aria-pressed="false">Explain <span id="cat-explain">0</span></button>
+          <button type="button" class="category-pill" data-category="code" aria-pressed="false">Code <span id="cat-code">0</span></button>
+          <button type="button" class="category-pill" data-category="learn" aria-pressed="false">Learn <span id="cat-learn">0</span></button>
+          <button type="button" class="category-pill" data-category="plan" aria-pressed="false">Plan <span id="cat-plan">0</span></button>
+          <button type="button" class="category-pill" data-category="create" aria-pressed="false">Create <span id="cat-create">0</span></button>
+        </div>
+
+        <div class="prompt-grid" id="prompt-grid"></div>
+        <p class="empty-panel" id="prompt-empty" hidden></p>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">A prompt is a brief.</p>
+        <p class="footer-note">
+          Personal prompt library · variables filled locally · nothing is sent to a server.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Krum Chakarov</span>
+        <a href="index.html">Home</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="prompt-dialog" class="sheet-dialog prompt-dialog" aria-labelledby="prompt-dialog-title">
+    <div class="prompt-detail">
+      <div class="dialog-head">
+        <div>
+          <span class="category-tag" id="prompt-dialog-category"></span>
+          <h2 id="prompt-dialog-title"></h2>
+        </div>
+        <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <p class="prompt-desc" id="prompt-dialog-description"></p>
+
+      <div class="variable-panel">
+        <h3>Fill the variables</h3>
+        <div class="variable-fields" id="variable-fields"></div>
+        <p class="variable-empty" id="variable-empty" hidden>
+          This prompt has no variables — copy it as it is.
+        </p>
+      </div>
+
+      <div class="preview-head">
+        <h3>Preview</h3>
+        <span id="preview-count" class="preview-count"></span>
+      </div>
+      <pre class="prompt-preview" id="prompt-preview"></pre>
+
+      <details class="prompt-notes">
+        <summary>Notes, model and tags</summary>
+        <p><strong>Model tested:</strong> <span id="prompt-dialog-model"></span></p>
+        <p><strong>Tags:</strong> <span id="prompt-dialog-tags"></span></p>
+        <p id="prompt-dialog-notes"></p>
+      </details>
+
+      <div class="dialog-actions prompt-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="prompt-favorite" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+          Favourite
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="prompt-edit">
+          <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>
+          Edit
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="prompt-delete">Delete</button>
+        <button type="button" class="btn btn-primary" id="prompt-copy">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+          Copy prompt
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="prompt-editor" class="sheet-dialog" aria-labelledby="prompt-editor-title">
+    <form id="prompt-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="prompt-editor-title">New prompt</h2>
+        <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <label for="prompt-title">Title</label>
+      <input id="prompt-title" class="text-input" type="text" maxlength="80" required
+             placeholder="e.g. Explain a concept at my level">
+
+      <div class="editor-row">
+        <div>
+          <label for="prompt-category">Category</label>
+          <select id="prompt-category" class="select">
+            <option value="explain">Explain</option>
+            <option value="code">Code</option>
+            <option value="learn">Learn</option>
+            <option value="plan">Plan</option>
+            <option value="create">Create</option>
+          </select>
+        </div>
+        <div>
+          <label for="prompt-model">Model tested</label>
+          <input id="prompt-model" class="text-input" type="text" maxlength="40"
+                 placeholder="e.g. DeepSeek / GPT-4.1">
+        </div>
+      </div>
+
+      <label for="prompt-description">Short description</label>
+      <input id="prompt-description" class="text-input" type="text" maxlength="160"
+             placeholder="When should someone use this prompt?">
+
+      <label for="prompt-template">Prompt template</label>
+      <textarea id="prompt-template" rows="6" maxlength="2000" required
+                placeholder="Use {{topic}} for variables. Example: You are a patient tutor. Explain {{topic}}…"></textarea>
+
+      <label for="prompt-tags">Tags <span class="label-hint">comma separated</span></label>
+      <input id="prompt-tags" class="text-input" type="text" maxlength="120" placeholder="study, beginner, python">
+
+      <label for="prompt-notes">Notes <span class="label-hint">optional</span></label>
+      <textarea id="prompt-notes" rows="2" maxlength="300"
+                placeholder="What changed after testing it?"></textarea>
+
+      <p class="field-error" id="prompt-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save prompt</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-text" id="toast-text"></span>
+    <button type="button" class="toast-action" id="toast-action" hidden>Undo</button>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Krum Chakarov — a learning roadmap from computer basics to C#, the web and AI.">
+  <meta name="theme-color" content="#f3f0e9">
+  <title>Learning Roadmap — Krum Chakarov</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='32' font-weight='700' fill='%23f3f0e9' text-anchor='middle'%3EKC%3C/text%3E%3C/svg%3E">
+
+  <script src="js/theme-boot.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/roadmap.js" defer></script>
+</head>
+<body id="top" class="page page--roadmap" data-page="roadmap">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Krum Chakarov — home">
+        <span class="brand-mark" aria-hidden="true">KC</span>
+        <span class="brand-name">Krum Chakarov</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html#about">About</a>
+        <a href="index.html#focus">Focus</a>
+        <a href="index.html#plan">Plan</a>
+        <a href="index.html#explore">Explore</a>
+        <a href="practice.html" data-nav-page="practice">Practice</a>
+        <a href="prompts.html" data-nav-page="prompts">Prompts</a>
+        <a href="roadmap.html" data-nav-page="roadmap">Roadmap</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="accent-toggle"
+                aria-label="Accent color: purple. Switch to green." title="Accent color: purple. Switch to green.">
+          <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle"
+                aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <p class="eyebrow eyebrow--light"><span>03</span> Roadmap</p>
+        <h1 class="page-title">Learning roadmap<span class="title-dot">.</span></h1>
+        <p class="page-lede">
+          Four tracks, sixteen milestones. Foundations first, then C#, the web and AI.
+          Open a milestone to see what it needs, what it teaches and how it connects to my plan.
+        </p>
+
+        <div class="page-stats">
+          <div>
+            <span id="hero-percent">0%</span>
+            <span>Overall progress</span>
+          </div>
+          <div>
+            <span id="hero-done">0 / 16</span>
+            <span>Milestones done</span>
+          </div>
+          <div>
+            <span id="hero-tracks">4</span>
+            <span>Learning tracks</span>
+          </div>
+        </div>
+
+        <p class="page-next">
+          Next up <strong id="next-title">Computer basics</strong>
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+
+        <div class="lab-bar reveal">
+          <div class="filters" id="status-filters" role="group" aria-label="Filter milestones by status">
+            <button type="button" class="filter-btn is-active" data-status="all" aria-pressed="true">All <span class="count">16</span></button>
+            <button type="button" class="filter-btn" data-status="todo" aria-pressed="false">To do <span class="count">16</span></button>
+            <button type="button" class="filter-btn" data-status="doing" aria-pressed="false">In progress <span class="count">0</span></button>
+            <button type="button" class="filter-btn" data-status="done" aria-pressed="false">Done <span class="count">0</span></button>
+          </div>
+
+          <div class="roadmap-legend" aria-hidden="true">
+            <span><i class="legend-dot legend-todo"></i> To do</span>
+            <span><i class="legend-dot legend-doing"></i> In progress</span>
+            <span><i class="legend-dot legend-done"></i> Done</span>
+          </div>
+        </div>
+
+        <div class="roadmap-grid" id="roadmap-grid"></div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Direction beats speed.</p>
+        <p class="footer-note">
+          Roadmap progress is stored in your browser · milestones can be added to the study plan.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Krum Chakarov</span>
+        <a href="index.html">Home</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="node-dialog" class="sheet-dialog roadmap-dialog" aria-labelledby="node-title">
+    <div class="roadmap-detail">
+      <div class="dialog-head">
+        <div>
+          <span class="category-tag" id="node-track"></span>
+          <h2 id="node-title"></h2>
+        </div>
+        <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <p class="prompt-desc" id="node-description"></p>
+
+      <div class="roadmap-meta">
+        <div>
+          <span class="roadmap-label">Prerequisites</span>
+          <p id="node-prereqs"></p>
+        </div>
+        <div>
+          <span class="roadmap-label">Resources</span>
+          <div class="node-resources" id="node-resources"></div>
+        </div>
+      </div>
+
+      <fieldset class="status-fieldset">
+        <legend>Status</legend>
+        <div class="status-options" id="node-status-options">
+          <button type="button" class="status-option" data-status="todo">To do</button>
+          <button type="button" class="status-option" data-status="doing">In progress</button>
+          <button type="button" class="status-option" data-status="done">Done</button>
+        </div>
+      </fieldset>
+
+      <label for="node-note">My note <span class="label-hint">optional</span></label>
+      <textarea id="node-note" rows="2" maxlength="300" placeholder="What did I learn, or what is blocking me?"></textarea>
+
+      <div class="dialog-actions roadmap-actions">
+        <button type="button" class="btn btn-ghost" id="node-save">Save note</button>
+        <button type="button" class="btn btn-primary" id="node-plan">Add to study plan</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-text" id="toast-text"></span>
+    <button type="button" class="toast-action" id="toast-action" hidden>Undo</button>
+  </div>
+
+</body>
+</html>
