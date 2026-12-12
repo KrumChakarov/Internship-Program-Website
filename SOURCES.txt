@@ -1,33 +1,114 @@
 ﻿===========================================================
  SOURCES
- Използвани източници и инструменти
+ Sources, tools and use of AI
 ===========================================================
 
-1. ИЗТОЧНИЦИ 
-- https://youtu.be/NWZQkwXtHJo?si=t5xmk3LfxJMnrd_h
+1. DOCUMENTATION AND REFERENCES
+-------------------------------
+• Wikimedia REST API — search and page summary endpoints
+  https://www.mediawiki.org/wiki/API:REST_API
+  https://en.wikipedia.org/api/rest_v1/
 
-Използваните AI модели: GLM 5.3(изграждане на структурата), ChatGPT(обяснения по кода), DeepSeek(допълнителни функции)
-• Първоначална структура на HTML страницата и подредбата на
-  секциите.
-• CSS темите – светла и тъмна, CSS променливи, трите основни цвята
-  и адаптивността за малки екрани.
-• JavaScript логиката – добавяне, отметка и изтриване на цели,
-  филтри, статистика, запазване в localStorage, смяна на тема
-  и цвят.
-• Диалогът за потвърждение, известието с „Отмени“, експортът и
-  импортът на JSON.
-• Обяснения на код и на понятия (какво е DOM, как работи
-  localStorage, какво е Blob и т.н.).
+• MDN Web Docs — HTML, CSS and JavaScript
+  https://developer.mozilla.org/
+  Topics used in this iteration:
+  - fetch, Response.ok, AbortController and AbortSignal
+  - DOMParser (converting the API excerpt HTML to text)
+  - <dialog> and showModal()
+  - localStorage
+  - CSS custom properties, color-mix(), clamp(), conic-gradient()
+  - IntersectionObserver, matchMedia, prefers-reduced-motion
+  - aria-describedby, aria-invalid, role="alert", role="status"
+  - File API and Blob downloads
+  - Clipboard API and the document.execCommand fallback
+  - regular expressions for {{variable}} placeholders
 
-Как проверих резултата:
-1) Отворих сайта в Chrome и изпълних всяка функция ръчно – добавяне,
-   отметка, филтри, изтриване с потвърждение и отмяна, смяна на
-   тема и цвят, експорт и импорт.
-2) Проверих граничните случаи: празно поле, само интервали,
-   дубликат, изтриване на всички цели, презареждане, невалиден
-   JSON файл, импорт на файл с грешна структура.
-3) Сравних съобщенията в сайта с текстовете в кода – така се
-   уверявах, че няма разминаване между това, което виждам, и това,
-   което скриптът прави.
-7) Прочетох кода и поисках обяснение за частите, които не
-   разбирах.
+• W3C WAI-ARIA Authoring Practices — Dialog (Modal) Pattern
+  https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+
+• W3C WAI tutorials — labels, focus and keyboard access
+  https://www.w3.org/WAI/tutorials/
+
+• web.dev — Learn Accessibility and responsive design
+  https://web.dev/learn/accessibility/
+
+• Google Fonts — Space Grotesk and Inter
+  https://fonts.google.com/
+
+• Can I Use — support for color-mix(), <dialog>, :focus-visible
+  https://caniuse.com/
+
+• Lucide — visual inspiration for the hand-written SVG icons
+  https://lucide.dev/
+
+2. TOOLS
+--------
+• Windows 11.
+• Google Chrome 157 — manual testing.
+• Chrome DevTools — Console, Elements, Application (localStorage) and
+  device toolbar.
+• Headless Chrome with a small CDP script — repeated the main flows
+  automatically: clicked buttons, read the DOM and compared numbers and
+  messages. This is not a test framework in the repository; it was a
+  verification tool during development.
+• A text editor for HTML, CSS and JavaScript.
+• GitHub Pages workflow included in the repository
+  (.github/workflows/static.yml) for publishing the folder.
+• Fonts are loaded from Google Fonts; all icons are inline SVG written
+  for this project.
+
+3. USE OF AI
+------------
+Tool: DeepSeek chat assistant (DeepSeek Harness).
+
+Parts where AI was used:
+• Planning the new page structure and adapting the reference design
+  (hero, navigation, stat strip, profile card, responsive rules).
+• Writing and reviewing the CSS token system, light/dark themes and the
+  three accent palettes.
+• Refactoring the single script into modules and later extracting the
+  shared shell (theme, header, navigation, toast, icons) used by all pages.
+• The Practice deck: card content, five-box scheduling, review session,
+  keyboard grading and statistics.
+• The Prompt Studio: variables, live preview, clipboard copy,
+  categories, favourites and editor validation.
+• The Learning Roadmap: track and milestone data, status logic,
+  next-up recommendation and the two-way link with study-plan goals.
+• The Wikipedia REST client, its loading/error/empty states, caching and
+  request cancellation.
+• The validation rules, messages and character counters.
+• Reviews of the responsive behaviour and the final English copy of the
+  README, TESTS, REPORT and SOURCES documents.
+
+How the result was verified:
+1) Every feature was exercised in Chrome: goal creation, completion,
+   filters, dialog cancel/confirm, undo, export/import, theme and accent.
+2) Validation was tested with empty, whitespace-only, too short, too long
+   and duplicate input; the exact messages are recorded in TESTS.txt.
+3) The API was tested with a real query, an empty-result query, a
+   simulated network failure and a retry. The response shapes were
+   checked against the Wikimedia documentation.
+4) Practice was tested with a full 10-card session, mouse and keyboard
+   grading, due-count changes, session completion, card add/edit/delete
+   and reload persistence.
+5) Prompt Studio was tested with variables, live preview, a trusted
+   clipboard click, favourites, category filters and add/edit/delete.
+6) The roadmap was tested with status changes, notes, filtering, the
+   next-up logic, adding a milestone to the plan and completing the linked
+   goal on the home page.
+7) Theme, accent and active navigation were checked while moving across
+   all four pages; the mobile navigation was checked at 390 px.
+8) The JavaScript was checked with a syntax parser, and the browser
+   console was checked for errors after the tests.
+9) The responsive layouts were measured at 1440, 768, 390 and 320 px and
+   checked for horizontal overflow.
+10) The final behaviour was re-tested with an automated headless Chrome
+    script that clicks the real controls and compares the DOM; the actual
+    results in TESTS.txt come from those runs.
+
+Limits of the verification:
+• No real screen reader or physical phone was used.
+• Firefox and Safari were not tested in depth; the code uses features that
+  are supported in current versions.
+• The automated checks are not part of the repository and are not a
+  substitute for a proper test suite.

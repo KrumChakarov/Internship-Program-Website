@@ -1,24 +1,146 @@
 ﻿===========================================================
  REPORT
- Кратък отчет по работата по сайта
+ Redesign, additional pages and final iteration — short report
 ===========================================================
 
-1. С КАКВО ЗАПОЧНАХ
-Това е първият портфолио сайт, който правя. Уча в 11 клас и досега съм се
-занимавал главно с C# в училище, а с HTML, CSS и JavaScript – само
-повърхностно. Задачата беше да направя портфолио сайт с интерактивен
-учебен план. Започнах с изграждането на шаблон, използвайки GLM AI. Това беше основата върху която работих. Следващата стъпка беше да променя дизайна и функциите по мой начин и да изгладя функционалността на сайта. За мен беше важно всяко нещо да работи и да не се чупи при презареждане. След изпълнение на задачата реших да добавя още две три допълнителни функции, които да подобрят работата в сайта.
+1. STARTING POINT
+This is the final version of my internship portfolio. The first version
+was a single page in Bulgarian with a study plan, light/dark themes and
+JSON backup. The new assignment asked for an English version, better
+UI/UX and responsive design, at least two extra pages, an external REST
+API, cleaner code organisation and input validation with minimum and
+maximum limits.
 
-2. КАКВО МЕ ЗАТРУДНИ И КАК ГО РЕШИХ
+I first completed the interface, the API, the validation and the refactor,
+because the visual system had to be stable before more pages could reuse
+it. After that I built three additional pages: Practice Deck, Prompt
+Studio and Learning Roadmap. They share the same design system, navigation,
+theme controls and browser storage, and they connect to the study plan.
 
-Затрудни ме това, че познанията ми върху HTML, CSS и JavaScript не са огромни и направата на цял сайт самостоятелно за една седмица беше непосилна задача. Решението беше използването на изкуствен интелект не само за шаблона за сайта, но и за това той да влезе в ролята на учител и да ме научи какво прави всеки ред код, който не разбирам.
+2. WHAT WAS DIFFICULT AND HOW I SOLVED IT
 
-3. КАКВО ОСТАНА НЕЗАВЪРШЕНО
-• Няма сървър, регистрация и синхронизация – планът живее само в
-  браузъра на един компютър.
-• Няма дати, срокове, приоритети и напомняния за целите.
-• Няма подреждане на целите по мой ред (само по реда на добавяне).
-• Началните цели са в кода; за да се сменят, трябва да се редактира
-  script.js.
-• Импортът заменя целия план; няма опция за сливане с текущия.
-• Дизайнът може да се подобри – няма собствена типография и лого.
+2.1. Recreating the reference look without photos
+The reference video is a real-estate page built on a cinematic photo,
+huge type, a pill menu, a dark strip of statistics and a circular
+control. I have no photography for my portfolio, so I translated the
+language instead of copying the content: a dark hero with a subtle grid
+and accent glow, oversized outline typography, a rotating stamp, small
+uppercase labels, a stat strip and an editorial profile card that echoes
+the blueprint panel. This kept the idea while staying honest to my own
+material.
+
+2.2. Responsive typography
+At first the giant headline and the fixed header caused overlap on
+phones and too much empty space on wide screens. I used clamp() for the
+type, a 1–2 column grid that collapses at 920 px, a navigation row that
+wraps below the brand on small screens, and a stamp that disappears
+below 1180 px. I checked 1440, 768, 390 and 320 px widths and measured
+scrollWidth against innerWidth to make sure nothing produced horizontal
+scrolling.
+
+2.3. The REST API
+The Wikipedia API is powerful but the response is not shaped for direct
+display: search results contain HTML excerpts, thumbnails can be
+protocol-relative URLs, and failures have several causes. I separated
+all of this into js/api.js: normalised result objects, explicit error
+codes, a timeout, AbortController for stale requests, and caching of
+summaries. In the UI I added skeletons, an empty state, a readable error
+state and a retry button. I tested a real search, a nonsense query, a
+simulated network failure and a retry.
+
+2.4. Validation with minimum and maximum limits
+The assignment asked for real validation, not only a required field.
+I wrote js/validation.js as pure functions that return
+{ ok, code, message }, so the same rules can be used by the form, the
+import and future tests. Goals must be 5–160 characters, cannot be only
+spaces and cannot duplicate an existing goal after trimming, collapsing
+spaces and lowercasing. Search must be 2–60 characters. The form shows
+a live counter, changes it to amber near the limit and red above it, and
+links errors to the input with aria-describedby and aria-invalid.
+
+2.5. Refactoring the code
+The first version was one long script.js. I split the code into focused
+modules: configuration and helpers, storage, validation, API, UI and the
+application state. Later the shared theme, navigation, icons and toast
+became their own shell modules, and each new page received a page-specific
+script. All modules attach to one window.Portfolio namespace and are
+loaded with defer in dependency order. This works when index.html is
+opened directly from disk, without a bundler or a server. CSS was split
+into tokens/base, layout, components and page styles.
+
+2.6. Scroll reveal and anchor offsets
+The reveal animation was hiding whole sections in full-page screenshots
+and could leave content hidden if a section was skipped. I gate it with a
+class added by JavaScript, reveal elements when they enter the viewport,
+and disable it for prefers-reduced-motion. Separately, anchors were
+leaving a double gap because both scroll-padding on html and
+scroll-margin on the sections were applied; I removed scroll-margin and
+kept one offset per breakpoint.
+
+2.7. Testing
+I tested the old flows again, then added the new ones: minimum, maximum,
+duplicates, import with mixed valid and invalid items, API errors and
+responses, and the responsive layouts. The checks are written down in
+TESTS.txt with expected and observed values.
+
+2.8. Three pages that share one shell
+Building more pages in the same visual language meant the theme, the fixed
+header, the active navigation and the toast could not be copied four
+times. I moved them into a shared shell (theme-boot.js, icons.js and
+shell.js) and refactored the home page to use it as well. The new pages
+load only the modules they need: practice.js, prompts.js or roadmap.js.
+This kept the pages consistent and made a theme change on the roadmap
+apply to the practice page automatically.
+
+2.9. Practice scheduling
+A practice card cannot simply be marked “learned”. I used five boxes with
+intervals of 1, 3, 7, 14 and 30 days. “Again” returns the card to box one
+and to today, “Hard” schedules tomorrow, while “Good” and “Easy” move it
+forward. A session holds at most ten due cards so a review stays short.
+The card content is real study material: C# concepts, web fundamentals
+and AI basics.
+
+2.10. Variables in the prompt library
+Prompts are more useful when they can be reused. I detect {{name}}
+placeholders with a regular expression, build one input per variable,
+fill the template live and copy the final text. The clipboard API has a
+fallback for older browsers, and the editor validates the title and
+template before saving.
+
+2.11. Roadmap connected to the plan
+The roadmap is not just a picture. Each milestone can be linked to a
+study-plan goal. Adding a milestone creates a goal (or links an existing
+one), marking it Done completes the goal, and a goal completed on the home
+page is reflected back on the roadmap when it loads. Milestone status,
+notes and links are stored separately from the goal list, so neither page
+depends on the other being open.
+
+3. WHAT REMAINS UNFINISHED
+• There is no backend, account or cross-device sync. Data lives in one
+  browser and must be exported manually.
+• Goals have no dates, deadlines, priorities or reminders.
+• The roadmap content is static in js/roadmap.js; adding a milestone
+  means editing the file.
+• Practice uses a simple five-box schedule, not a full SM-2 algorithm,
+  and the card content is only a starting set.
+• There is no automated test suite in the repository; checks are manual
+  and semi-automated.
+• The site has not been tested with a real screen reader or on a
+  physical phone yet.
+• Import replaces the current data on each page; it does not merge.
+• The interface is English only; the older Bulgarian documents were
+  replaced with English versions.
+• A personal logo and custom illustration/photography would make the
+  design more distinctive.
+
+4. WHAT I LEARNED
+I learned how to structure a small front end so that it can grow without
+becoming one huge script, how to share a shell across pages, how to work
+with a real REST API and its error states, and how to design validation
+that explains the problem instead of just refusing input. I also learned
+that the details around the main feature — focus after deletion, keyboard
+access, loading and error states, anchor offsets, mobile navigation — are
+what make a page feel finished.
+
+AI assistance and sources are listed in SOURCES.txt. All behaviour
+described here was checked in the browser.

@@ -1,123 +1,190 @@
 ﻿===========================================================
  TESTS
- Проверки на сайта с очакван и действителен резултат
+ Checks on the redesigned site — expected vs actual
 ===========================================================
 
+Environment: Windows 11, Google Chrome 157, site opened as a local
+file (index.html). Date: 10 December 2026.
 
-1. ПРАЗНО ВЪВЕЖДАНЕ
-Отворих сайта и натиснах „Добави“, без да въведа нищо в полето.
-Очаквах целта да не се добави и да се появи ясно съобщение за грешка.
-Действително се появи „Целта не може да е празна. Напиши какво искаш
-да научиш.“, броят на целите остана 3, а фокусът се върна в празното
-поле. Проверката е успешна.
-
-2. ВЪВЕЖДАНЕ САМО НА ИНТЕРВАЛИ
-Въведох пет интервала в полето и натиснах „Добави“. Очаквах текстът
-да се приеме като празен, а не като валидна цел. Действително се
-появи същото съобщение „Целта не може да е празна...“, целите
-останаха 3, а интервалите останаха в полето. Проверката е успешна.
-
-3. ДУБЛИРАНЕ НА ЦЕЛ
-Въведох съществуваща цел с малки букви и допълнителни интервали:
-„  да науча   NEURAL NETWORKS и python, за да мога да създавам
-собствени модели ai  “. Очаквах сайтът да разпознае, че това е
-същата цел, и да не я добави. Действително се появи съобщение, че целта вече е в списъка:
-„Да науча neural networks и pyton, за да мога да създавам собствени
-модели AI“ вече е в списъка — дублиращи се цели не се допускат.
-Броят на целите остана 3, а въведеният текст остана в полето, за
-да мога да го поправя. Проверката е успешна.
-
-4. ДОБАВЯНЕ НА ВАЛИДНА ЦЕЛ
-Въведох „Да науча Python“ и натиснах „Добави“. Очаквах целта да се
-добави в края на списъка, броячът да се увеличи и данните да се
-запазят. Действително целта се появи като четвърта, „Общо цели“
-стана 4, напредъкът остана 0%, полето се изчисти, а в localStorage
-вече имаше 4 записа. Проверката е успешна.
-
-5. ПРЕЗАРЕЖДАНЕ НА СТРАНИЦАТА
-Презаредих страницата с F5. Очаквах добавената цел да не изчезне.
-Действително след презареждането имаше отново 4 цели в същия ред,
-а статистиката показваше 4 общо, 0 завършени и 0% напредък.
-Проверката е успешна.
-
-6. ФИЛТРИРАНЕ
-Отбелязах втората цел („...neural networks...“) като завършена.
-Очаквах броячите и списъкът да се обновят, без да се губи нищо.
-Действително „Завършени“ стана 1, напредъкът – 25%, а филтрите
-показаха „Всички 4“, „Активни 3“ и „Завършени 1“. При „Активни“
-се виждаха 3 цели, при „Завършени“ – само отметнатата, а при
-„Всички“ – всичките 4. Статистиката остана 4 / 1 / 25% и при
-трите филтъра. Проверката е успешна.
-
-7. ОТКАЗ ОТ ИЗТРИВАНЕ
-Натиснах кошчето на целта „Да науча Python“. Очаквах да се появи
-диалог с текста „Сигурен ли си, че искаш да изтриеш тази цел?“
-и с името на целта, без нищо да се изтрива веднага. Действително
-диалогът се отвори с този текст и с „Да науча Python“, а фокусът
-беше върху „Отказ“. След натискане на „Отказ“ диалогът се затвори,
-броят на целите остана 4 и не се появи известие. Проверката е
-успешна.
-
-8. ИЗТРИВАНЕ С ПОТВЪРЖДЕНИЕ И ОТМЯНА
-Отворих диалога за „Да науча Python“ и натиснах „Изтрий“. Очаквах
-целта да се изтрие и да получа възможност да върна грешката.
-Действително целите станаха 3, напредъкът – 33%, и се появи
-известие „Целта е изтрита“ с бутон „Отмени“. След натискане на
-„Отмени“ целта се върна на същото място (последна), отново имаше
-4 цели и 25%, а известието показа „Целта е възстановена.“.
-Проверката е успешна.
-
-9. ИЗТРИВАНЕ НА ВСИЧКИ ЦЕЛИ
-Изтрих всичките 4 цели една по една, като всеки път потвърждавах
-с „Изтрий“. Очаквах да остане празен списък с ясно съобщение и
-нулева статистика. Действително след последното изтриване се
-показа „Все още няма учебни цели. Добави първата си цел от полето
-горе.“, статистиката стана 0 / 0 / 0%, а филтрите – „Всички 0“,
-„Активни 0“, „Завършени 0“. В localStorage имаше празен списък.
-След F5 сайтът отново беше празен – началните три цели не се
-върнаха сами. Проверката е успешна.
-
-10. ЕКСПОРТ НА ПЛАНА
-Натиснах „Експорт“. Очаквах да се свали JSON файл с текущите цели.
-Действително се свали файл portfolio-plan-2026-11-09.json, който
-съдържа „app“: „portfolio“, „version“: 1, дата на експорта и 4 цели
-с id, текст и отметка. Една от целите беше с „done“: true – точно
-тази, която бях отметнал. Съдържанието съвпадна с видимия списък.
-Проверката е успешна.
-
-11. ИМПОРТ НА ВАЛИДЕН ФАЙЛ
-След като изтрих всички цели, импортирах експортирания преди това
-файл. Очаквах планът да се възстанови заедно с отметките. Действително
-се появиха отново 4 цели, една от тях беше завършена, статистиката
-показа 4 / 1 / 25%, а известието – „Планът е заменен (4 цели)“ с
-бутон „Отмени“. Проверката е успешна.
-
-12. ИМПОРТ НА НЕВАЛИДЕН ФАЙЛ
-Опитах да импортирам файл с текст „{"foo":1}“. Очаквах ясно
-съобщение и непроменен план. Действително се появи „Файлът не
-съдържа списък с цели.“, а четирите цели останаха непокътнати.
-Отделно проверих и файл, който не е JSON – тогава съобщението беше
-„Файлът не е валиден JSON.“. Проверката е успешна.
-
-13. ТЕМА И ОСНОВЕН ЦВЯТ СЛЕД ПРЕЗАРЕЖДАНЕ
-Системата беше в тъмна тема, затова при отваряне сайтът беше тъмен.
-Натиснах бутона за тема – стана светъл. След това натиснах два пъти
-бутона с палитрата: лилаво → зелено → жълто. Очаквах изборите да
-се запазят. След F5 сайтът беше отново светъл и жълт, а описанието
-на бутона – „Основен цвят: жълто. Натисни, за да преминеш към
-лилаво.“. Цветовете на заглавията, бутоните и лентата за напредък
-също се промениха. Проверката е успешна.
-
-14. РАБОТА САМО С КЛАВИАТУРА
-Фокусирах кошчето на първата цел и натиснах Enter. Очаквах диалогът
-да се отвори и да мога да го затворя с Esc, без да изтрия нищо.
-Действително диалогът се отвори, Esc го затвори и целите останаха 4.
-След това отново отворих диалога с Enter, фокусирах „Изтрий“ и
-натиснах Enter: целта се изтри, а фокусът отиде директно върху
-„Отмени“. Натискането на Enter там върна целта. Проверката е
-успешна.
+Method: every check was repeated after the last code change. The main
+flows were also exercised by a headless Chrome script that clicks the
+real buttons and reads the DOM, so the "actual" results below are
+observed values, not assumptions.
 
 
-ОБЩ РЕЗУЛТАТ
-Всички 14 проверки завършиха с очаквания резултат. По време на
-тестовете в Console не се появиха червени съобщения за грешки.
+1. EMPTY GOAL
+I opened the plan and pressed "Add goal" with an empty field. I expected
+the site to refuse the goal and explain why. The actual message was
+"Enter a goal before adding it.", the list stayed at 3 goals, focus
+returned to the input, and the counter stayed "0 / 160". The check
+passed.
+
+2. GOAL BELOW THE MINIMUM
+I submitted "Hi" (2 characters). I expected a specific minimum-length
+message. The site showed "A goal needs at least 5 characters — you have
+2.", the counter showed "2 / 160", the input got aria-invalid="true",
+and no goal was added. The check passed.
+
+3. GOAL ABOVE THE MAXIMUM
+I submitted a 170-character string. I expected the site to reject it even
+though normal typing stops at 160. The site showed "Keep a goal to 160
+characters or fewer — you have 170.", the counter changed to
+"170 / 160" with the red warning class, and the list stayed at 3 goals.
+The check passed.
+
+4. DUPLICATE GOAL
+I submitted an existing goal written in lower case with extra spaces:
+"  learn   neural networks and python to build my own ai models  ".
+I expected the site to recognise it as a duplicate. The actual message
+was "“Learn neural networks and Python to build my own AI models” is
+already on your list." The list stayed at 3 goals. The check passed.
+
+5. ADDING A VALID GOAL
+I submitted "Learn Python basics". I expected a fourth goal, a reset
+field and saved data. The goal appeared as number 04, the total changed
+to 4, progress stayed at 0%, the counter reset to "0 / 160", the toast
+said "Goal added." and localStorage contained 4 goals. The check passed.
+
+6. COMPLETING A GOAL AND FILTERING
+I checked the second goal. I expected the numbers and the filters to
+update without losing data. The site showed 1 completed goal and 25%,
+with the filters "All 4", "Active 3" and "Done 1". "Active" showed 3
+goals, "Done" showed only the completed one, and "All" showed all 4.
+The check passed.
+
+7. CANCELLING A DELETION
+I pressed the trash button on "Learn Python basics". I expected a
+confirmation dialog, not an immediate deletion. The dialog opened with
+"Are you sure you want to delete this goal?" and the goal text, with
+focus on "Cancel". After "Cancel" the dialog closed, all 4 goals were
+still there and no toast appeared. The check passed.
+
+8. CONFIRMING AND UNDOING A DELETION
+I confirmed the deletion with "Delete". I expected the goal to disappear
+and an undo option to appear. The list changed to 3 goals and 33%, and
+the toast "Goal deleted" appeared with an "Undo" button. Pressing
+"Undo" restored the goal in its original position: 4 goals, 25%, toast
+"Goal restored." The check passed.
+
+9. DELETING ALL GOALS AND RELOADING
+I deleted every goal, confirming each deletion. I expected an empty
+state and no automatic return of the default goals. The site showed
+"No goals yet. Add your first one above.", 0 / 0 / 0%, the filter counts
+"All 0 / Active 0 / Done 0", and localStorage contained []. After F5 the
+site was still empty. The check passed.
+
+10. PERSISTENCE AND LEGACY TRANSLATION
+I added a goal, changed the theme and accent, then reloaded. The goals,
+completion state, theme and accent were all preserved. I also seeded
+localStorage with the three Bulgarian default goals from the first
+version; after reload they appeared in English and the stored list was
+updated. The check passed.
+
+11. EXPORTING THE PLAN
+I pressed "Export". I expected a JSON file with the current plan. The
+browser produced "study-plan-2026-12-10.json" containing app
+"krum-portfolio", version 1, an ISO date and 4 goals with id, text and
+done. The content matched the visible list, including one completed
+goal. The check passed.
+
+12. IMPORTING A VALID AND A PARTLY INVALID FILE
+I imported a file with 5 items: one valid goal, its duplicate with
+different casing, "Hi", one valid completed goal and a 170-character
+goal. I expected the valid goals only. The result was 2 goals, one of
+them completed, with the message "Plan replaced (2 goals, 3 skipped)".
+"Undo" restored the previous 4 goals. Importing {"foo":1} showed
+"That file does not contain a list of goals." and changed nothing. The
+check passed.
+
+13. WIKIPEDIA SEARCH AND SUMMARY
+I searched for "Python". I expected real results from the REST API.
+The panel showed "6 results" and six rows. Clicking
+"Python (programming language)" loaded a summary with a description,
+extract, thumbnail and a "Read on Wikipedia" link. The "Blender" chip
+also started a new search. The check passed.
+
+14. SEARCH VALIDATION, FAILURE AND RETRY
+Empty search showed "Type a topic before searching."; one character
+showed "Search needs at least 2 characters."; 61 characters showed
+"Keep the search to 60 characters or fewer." With fetch forced to
+fail, the panel showed "Search didn't work — Could not reach Wikipedia.
+Check your connection and try again." and a retry button. Retry brought
+back the six results. The check passed.
+
+15. KEYBOARD-ONLY DELETE AND UNDO
+With focus on the first trash button I pressed Enter. The dialog opened
+with focus on "Cancel"; Esc closed it without deleting. I opened it
+again, focused "Delete" and pressed Enter: the goal was removed and focus
+moved to "Undo". Pressing Enter again restored the goal. The check
+passed.
+
+16. RESPONSIVE LAYOUT
+I checked the page at 1440, 768, 390 and 320 pixels wide. I expected no
+horizontal scrolling and readable content. The document width matched
+the viewport at every size, the navigation wrapped to its own row on
+small screens, and the goal and search inputs stayed 52 pixels high and
+usable. The check passed.
+
+17. PRACTICE DECK: REVIEW AND SCHEDULING
+I opened Practice for the first time. It seeded 24 cards, all due today.
+"Start review" opened a 10-card session ("Card 1 of 10"). Space revealed
+the answer; "Good" removed the card from the queue, scheduled it three
+days out, changed the due count from 24 to 23, the streak to 1 and the
+recall rate to 100%. Keys 1–4 also graded cards, and Esc closed the
+session. The check passed.
+
+18. PRACTICE DECK: CARD MANAGEMENT
+I added a card with the empty form and got "The question needs at least 3
+characters." After filling a question, answer, explanation and the Web
+deck, the card appeared in the library and in localStorage. Editing it
+changed the question to "Edited question?" in both places. Deleting it
+showed "Card deleted" with Undo, and Undo restored the card. The check
+passed.
+
+19. PROMPT STUDIO: VARIABLES AND COPY
+The library showed 11 prompts in five categories. Opening "Explain like a
+patient tutor" created two variable fields (topic, level). Filling them
+replaced [Topic] and [Level] in the live preview and updated the character
+count. A real mouse click on "Copy prompt" produced "Prompt copied to the
+clipboard." The check passed.
+
+20. PROMPT STUDIO: LIBRARY MANAGEMENT
+I created a prompt with an empty form and got "Give the prompt a title of
+at least 3 characters." A valid prompt was saved and appeared in the grid.
+Editing its title and saving updated both the grid and localStorage.
+Deleting it with Undo restored it. The Code filter showed only the two
+code prompts, and the favourites filter showed four. The check passed.
+
+21. ROADMAP: STATUS AND PROGRESS
+The roadmap showed four tracks and sixteen milestones at 0% with
+"How computers and the web work" as next up. I marked that milestone
+"Done": progress changed to 6% and 1 / 16, the Foundations track showed
+1 / 4, the "Done" filter showed one milestone, and the next recommendation
+became "Git and the terminal". The note field saved and survived a reload.
+The check passed.
+
+22. ROADMAP TO STUDY PLAN
+From the milestone dialog I pressed "Add to study plan". The plan grew
+from 3 to 4 goals with "How computers and the web work", and the button
+changed to "Already in study plan". Marking the milestone Done set the
+linked goal's done flag to true; on the home page the plan showed 4 goals
+and 1 completed. The check passed.
+
+23. NAVIGATION ACROSS THE FOUR PAGES
+I set the light theme and green accent on the home page, then used the
+navigation to visit Practice, Prompts and Roadmap. Both settings were still
+applied on every page, and the active navigation item matched the open
+page. On a 390-pixel screen the active item was scrolled into view. The
+check passed.
+
+24. RESPONSIVE LAB PAGES
+At 390 and 320 pixels wide the Practice, Prompts and Roadmap pages had no
+horizontal overflow. Practice collapsed to a single column, the prompt
+grid became one column and the roadmap one track per row. Dialogs stayed
+inside the viewport and the navigation remained scrollable. The check
+passed.
+
+
+RESULT
+All 24 checks finished with the expected result. No JavaScript errors
+appeared in the browser console during the tests.
